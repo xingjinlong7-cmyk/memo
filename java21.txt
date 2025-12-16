@@ -1,0 +1,39 @@
+一般情况下list和set添加的是对象（毕竟是封装类限定）
+Test.java:
+
+package test;
+import java.util.ArrayList;
+import java.util.List;
+
+public class Test{
+
+	public static void main(String[] args){
+		List<People>list = new ArrayList<People>();
+		People p1 =new People(10,"王五");
+		People p2 =new People(20,"李四");
+		People p3 =new People(30,"张三");
+		list.add(p1);
+		list.add(p2);
+		list.add(p3);
+		System.out.println(list.size());s
+	}
+}
+
+package test;
+
+People.java：
+
+
+public class People{
+	public String name;
+	public int age;
+
+	public People(int age,String name){
+		super();
+		this.age = age;
+		this.name = name;
+	}
+}
+
+
+list是可以重复的，set是不能重复的。

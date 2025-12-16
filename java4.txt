@@ -1,0 +1,49 @@
+import java.util.Scanner;
+
+
+public class java411 {
+
+	public static void main(String[] args) {
+		// TODO 自動生成されたメソッド・スタブ
+		//java中用new来创建类，java里大括号不能声明类
+		//对象也可以作为参数传到类里来
+		//java里的构造方法和JavaScript的构造方法可能不一样，不一定存在，会报错。
+		//下面这个newScanner里必有参数，有几个传几个，通过（System.in）传进来，类型和参数都必须匹配
+		Scanner scanner = new Scanner(System.in);
+		int age = scanner.nextInt();
+		//nextInt的到下一个整数，然后把它传给int
+		System.out.println(age);
+	}
+
+}
+package test1;
+
+import java.util.Scanner;
+
+public class Test {
+
+	public static void main(String[] args) {
+		// TODO 自動生成されたメソッド・スタブ
+		Scanner scanner = new Scanner(System.in);
+		int digit = scanner.nextInt();
+		int sum = 0;
+		for(int i = 0;i < digit;i++){
+			sum = sum+i;
+		}
+		//System.out.println(age);
+		System.out.println(sum);
+		//do while至少使用一次，while可能一次也不使用。
+		//do{运行内容}while（判断式）；先运行再判断。
+		/**switch(变量) {
+		 * case 判断变量 
+		 * 运行内容  
+		 * break；
+		 * （此case可以多个）
+		 * 当第一个条件判断符合，后面的条件判断均失效，会持续执行每一个case后面的运行，所以需要break阻断
+		 * default：
+		 * （运行内容）
+		 *  break（此break可以省略，因为default本身就是switch语句的结束）}
+		*/
+	}
+
+}

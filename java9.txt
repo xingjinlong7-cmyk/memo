@@ -1,0 +1,97 @@
+java中把具有相同属性/方法的事物称作类。
+类名首字母必须大写，下划线，英文，数字及$构成
+
+package co.jp.netwisdom.util;
+public /class Test{
+}/
+//内必须存在，但大括号内可以不写。但没必要，相当于定义一个类但没有任何内容
+类似于写个int i，然后什么也没有
+
+类存在抽象和具体的类
+譬如int 这就是限定的整数类
+
+类的构成分为八个基本类型/数组/类
+
+方法可以重载（不同参数来区分同名方法）
+覆盖不能发生在同一类中。
+
+public class test1 {
+	public static class Student{
+		//年龄
+		int age;
+		//姓名
+		String name;
+		//吃饭的方法
+		public void eat(){
+			System.out.println("吃饭");
+		}
+		public void eat(int kilo){
+			System.out.println("吃了" + kilo + "公斤饭");
+		}
+		public void eat(int kilo,int times){
+			System.out.println("花了" + times + "分钟吃了" + kilo + "公斤饭");
+		}
+	}
+	public static void main (String[] args){
+		//声明对象必须用对象的类	
+		//内存分为栈内存和堆内存
+		//声明对象是栈内存的引用
+		//
+		Student student = new Student();
+		//创建对象是堆内存
+		//student = new student();
+		student.name = new String("洪金宝");
+		student.age = 123;
+		System.out.println(student.age);
+		System.out.println(student.name);
+		student.eat(10,5);
+	}
+}
+
+
+Student student = null;
+这种情况下会成为空指针，然后报错。
+
+每一个类都可以有一个main方法
+
+数据来源可以从参数里面传进去，参数可以设置为excel文件等等内容
+
+batch侧=》没有页面（后端）
+front侧=》 HTML+JavaScript（前端）
+
+search-file-contain text输入main，可以搜索出全局的main函数
+
+
+包是用来存放类的，名字譬如com.dev.warehouse.utils。
+entity是实体类，单纯用来装数据的
+其他类还可以来存放各种时间/内容等等方法。
+
+在硬盘中包体现为文件夹。比如C/com/dev/warehouse/utils这样的
+所以写名字的时候不能使用“/”，会影响包的存放
+
+在包下面可以职介新建class，直接建立java文件也行，但必须需要第一行使用package来分类，指定在什么类下面。
+
+需要导入不同包下面的java文件，需要使用import来导入
+
+但如果是同一个包下面的类则需要导入
+package 包名
+public class 类名{
+}
+
+导入他包的类则把package换成import 类名.*/具体类名，不指定使用*的话则是导入全部类。
+同名他类只会导入第一次导入的，重复导入不计算。
+
+jdk默认帮我们导入Java.lang包。
+
+null指当前字符串未被创建（空对象，未创建堆内存），空字符串是已创建但空字符串，比较字符串的时候使用equals方法且常量在前，避免空指针异常。
+
+//TODO是现场常用的标记，用以标记某处未完成/有误的部分（非红色报错）
+//TODO START
+内容
+//TODO END
+代码中黄色警告可以注意，譬如用todo标记或者删掉等等处理
+但红色警告的程序不能提交，提交之后会导致全局程序出问题
+
+
+快捷键：ctrl+shift+o快速导入包
+ctrl+o查看结构图

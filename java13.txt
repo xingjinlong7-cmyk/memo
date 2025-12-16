@@ -1,0 +1,56 @@
+包的概念。
+包的概念出现是基于对程序的分类需求而出现的。类似于文件夹，便于管理，且可以对封装提供支持。
+
+包普遍是出现在src文件下的，package就是包的意思。
+
+但假如要更改包下面的文件位置，务必将其内的package 包名修改为新位置下的声明的包位置。而且不可以重复写package多次。
+
+包名普遍为小写。需要写在类名的第一行，代表当前类处在哪个包下面。
+vo = value object
+dto = data tranport object
+这两者一般是自己搞
+entity 实体，与数据库对应。
+
+entity生成的可能有工具ツール
+一般情况下不需要改，如果是自动生成的改的意义也不大
+一般多是自动生成，因为成本限制。
+共通team/基盘team自动生成之后就会主动覆盖掉你的修改
+命名规则：反写的企业域名.项目名.模块名/功能名
+
+
+java编译器会自动导入java.lang下面的包，因为其使用十分频繁。
+如果使用到一个非相同包下面的类，但是没导入则一定是使用了java.lang包。
+如果
+如果当前类与要使用的类不在同一包，用import导入，*代表该包下的所有class
+逻辑代码只能写在方法里。
+
+package未必必须，但尽量把类放在包下面，极少见不放在包下面的类。
+
+import java.lang.*会被提示黄字警告，因为Java编译器已经自动导入lang包的内容了。
+jdk相当于一个基盘。
+
+包一般不import两个同名java文件，需要用到的时候一般都是包名.class名具体来直接调用，跳过import。 
+
+常用包类：
+java.io=>文件流，读取文件用
+File/FileInputStream（文件输入/读取类）/FileOutputStream类（文件输出/写入类，用的不多）
+java.util=>常用工具类
+List（ArrayList）(集合类，一览表一类的东西)/Set（HashSet）（设置/哈希类/预先设定好的部分，譬如性别这种固定好无法后续增加的类。）
+java.sql=>jdbc(数据库相关操作类)
+Connection（连接类）/Statment（封装sql文）/PreparedStatment/ResultSet（查询类）
+java.net= > java网络包，进行网络通信常用类
+url类（爬虫也算url类，java也能写爬虫）
+java.awt,javax.swing=>java桌面程序/窗体类
+java一般不做桌面类，因为做java桌面程序效率和内容远不如有微软支持的C#。但也有，譬如FX（炒外汇），不过一般很少。
+
+Ctrl+shift+o是导包
+Ctrl+1是查看（当前问题）的解决方案
+
+没打包的情况下创建对象不调用会警告但不会报错。
+
+包名譬如co.jp.netwisdom是指对应盘符/项目文件夹/src文件夹/co/jp下面的netwisdom.java文件。
+
+假如想要aa.bb.AA，在aa下创建一个需要调用AA的BB.java
+需要先创建好aa/bb/AA.java
+随后在aa下面创建BB.java。
+或者直接找到对应文件夹下面手动创建java文件开始写。

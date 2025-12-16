@@ -1,0 +1,45 @@
+单表查询：
+专业术语：
+research
+検索
+照会しょうかい
+搜す
+
+select * from student_info
+星号中是具体查询词条(*代表查询全表)
+对应行查询：
+select
+student_id AS(列名命名)aa
+,visa_number	AS bb
+from student_info
+where student_id = 5(等号左右要匹配)
+stu dent_id like binary ('%A%')
+
+
+列名 in（查询列名为xx的值）
+列名 not in 查询列名不为xx的值
+列名 between 值1 and 值2（查询列名在1-2范围内的值）
+
+
+列名 like '%aaa%'（like=模糊匹配，%=任意字符）（如果要区分大小写，like换成binary） 
+列名 like 'aaa_'(_下划线=匹配一个字符)
+
+
+REGEXP=正则表达式（不区分大小写）
+条件和条件之间可以用and 和or链接，可以用（）括起来。
+
+查询NULL必为false
+判断数据是否为null需要使用is null或者is not null语法
+
+order by 列名（根据列名排序）（+desc就是倒序，默认为asc的正序排序）
+asc是null值考前，desc是null值靠后
+
+
+<>等同其他语言中的！=（不等于）的意思。
+
+SELECT count （列名）（根据具体列名算条数）
+count（*）（数据太多就很慢）
+count如果为空不计数，一般用主键查条数，因为主键不为null
+limit 3取出前三条数据
+
+DISTINCT特定条目去重 

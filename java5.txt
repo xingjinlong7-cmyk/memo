@@ -1,0 +1,68 @@
+String不属于八个基本类型之一，首字母大写开头。
+使用字符串必须跟类打交道，Java字符串必须双引号""。
+有两种声明形式
+String name1 = "小红"；声明形式1
+String name2 = new String("小红")；声明形式2（更标准）
+Java中jdk自带String类
+
+
+因为new String一类的是对象，所以可以用equals
+==是比较内存地址，equals是比较值
+System.out.println(name1 == name2);
+因为是比较内存地址，name1和2的内存地址不同，所以输出结果是false（但有例外，两个name都用声明形式1的话，那结果会是true，但一般情况下很少用==对比）
+System.out.println(name1.equalss(name2));
+但equals是比较值，两个name都是小红，所以会是true。
+
+类不能单独调用，需要根据对象生成类之后再调用。
+String name = new String("abcdefgh")
+
+charAt
+System.out.println(name.charAt(0))
+这个式子会得到a（在字符串中排第0位）
+System.out.println（name.charAt(name.length)()-1));
+这个式子会得到h（字符串长度-1，即末位字符）
+
+contains
+System.out.println(name.contains("ggh"));
+这个式子是判断是否包含某字段（contains（"需要查询的字段"））
+查询得到返回true，查询不到返回false
+
+beginIndex
+System.out.println(name.substring(beginIndex));
+System.out.println(name.substring((int)3.4));
+name.substring是从XX到XX，括号内的beginIndex代表从头开始取。
+第二个式子是把字符串转为int格式，从第三位开始取取四个。
+
+indexOf
+System.out.println(name.indexOf('-')+1));
+这个indexOf是取某字符后面的第几位，此式子中为取’-‘后第一位
+System.out.println（name.indexOf("-",name.indexOf('-')+1));
+找到第二个-的index,比较类似套娃的indexOF里面先塞一个’-‘,然后括号内再塞一个indexOf
+
+replace
+System.out.println(name.replace("-","$"));
+replace是将A全部替换为B，此式子的意思是把式子内的'-'换成'$'
+
+concat
+System.out.println(name.concat("123"));
+concat是将式子后接续上某内容，此式子的意思是在式子末尾接续上123
+
+startsWith/endsWith
+System.out.println(name.startsWith("FHG")&& name.endsWith("HJG"))
+startsWith判断name的开头是否为FHG，endsWith判断name的尾部是否是HJG
+
+toUpperCase/toLowerCase
+System.out.println(name.toUpperCase());
+toUpperCase是大写所有字符，toLowerCase是小写所有字符
+
+toCharArray
+System.out.println(name.toCharArray());
+转化为字符数组
+
+split
+System.out.println(name.split("-").length);
+根据内容进行切割，相同类型集合
+如果式子是fhg-1234-hjg
+.length的输出就是3，因为根据两个-分割成了三个字符串
+
+

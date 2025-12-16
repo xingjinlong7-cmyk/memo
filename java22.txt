@@ -1,0 +1,65 @@
+map讲解。
+map跟list比较类似，但是稍微简单一些，都算java中上级的内容，但list利用更多一些。
+...对数据的统计和编辑起到一个辅助作用起到一个
+一般做四五个项目有一个会用到这个项目。
+
+map的概念比较类似数据库的group，对数据进行分类，根据特征进行分组，且这个特征往往不会重复。
+
+map结构图
+顶级map（interface）
+次级基于map分为SortedMap（interface）和Abstract Map（Abstract Class）
+底级在Sorted Map和AbstractMap通用的是TreeMap（Class）
+单AbstractMap下的是HashMap和HashTable（均为Class）
+
+只有底级的Class可以new
+
+其中还有一个特例LinkedHashMap
+HashMap的特点是可以将null作为key
+LinkedHashMap的特点是有序的
+HashTable的特点是线程安全，一般是单线程，日本这边单线程内容比较多。
+TreeMap则缺乏特色，但可以按照从小到大排列key
+对象创建：Map<,> map = new HashMap<,>（）；
+map.put("1","1");
+map.put("1","2");
+System.out.println(map.size());
+这个<,>可以省去，有默认的内容（对象），但如果写，左边是key，右边是value。
+譬如<String,String>作为key，右边也需要是这个，需要统一。
+注意要求是封装类，不能用int这种。
+需要注意的是，可以嵌套list，譬如<String,List<Integer>>这种。
+
+
+编程现场尽量少去改动原版内容，会被批判没有团队精神，出了问题也会由你自己承担。
+
+Set<String> set = map.keySet();
+for(Set key:map.keySet()){
+	//这个size指的是map里面有多少的key，可以简写成map.size()
+	System.out.println(key + "-" + map.get(key).size());
+}
+List<People> list2 = new ArrayList<People>();
+list2.add(new People("张五",71));
+list2.add(new People("王三",72));
+list2.add(new People("李六",73));
+map.put("70-80", list2);
+
+常用方法：put(key,value),
+get（key），keySet（），size(),remove(key),clear()
+
+key不允许重复，但value可以。
+
+map的遍历如下
+
+Set<String>set = map.keySet();
+for(String key : set){
+	System.out.println(map.get(key));
+}
+
+
+map本身并不进行排序，只按照数据插入时的顺序排序
+譬如
+map.put(3,1);
+map.put(1,2);
+map.put(2,4);
+
+输出结果是312.
+但如果使用TreeMap
+则输出结果是123

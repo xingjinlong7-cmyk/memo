@@ -1,0 +1,33 @@
+集合list和set
+
+java中一般从数据库调取数据时利用list
+其中集合类结构图中，list有序，则可以重复，代表类型是Arraylist（现场使用率100%），另一种是linkedlist（频繁操作数据时使用的）
+如果是set无序，则不能够重复，代表类型是HashSet（现场使用率约5%）。
+
+list是不定长的，但数组是定长的。
+另一方面，list可以存放任何类型的数据。
+
+集合对象的创建：List list = new ArrayList();
+ArrayList list = new ArrayList();
+Set set = new HashSet();
+HashSet set = new HashSet();
+
+interface:Collection - List/Set,其中Set还可以细分为SortedSet
+Abstract Class:AbstractList - AbstractSequentialList，其中AbstractList在Set类型和List类型中均可出现
+Class:（list）Vector/ArrayList，其中AbstractSequentialList下还可以出现LinkedList。
+（Set）TreeSet/HashSet，其中HashSet下还能出现LinkedHashList
+
+声明接口创建子类：List list1 = new ArrayList();
+
+public static void aaa(List list){
+	//创建为什么样子的对象就能强转成什么样的对象。
+	ArrayList arrayList1 = (ArrayList)list;
+}
+
+Iterator是迭代器，是用来逐个访问list/set这种集合中元素的工具。
+通常常见语法是Iterator<封装类> 名字 = list.iterator();
+随后while (名字.hasNext()){
+	封装类 num = 名字.next();
+}
+
+实例化和写成null均不会报错，但均不会执行出结果。

@@ -1,0 +1,39 @@
+java的访问修饰符和get/set访问方法。(getterゲッター/setterセッター)方法。
+
+现场开发中public修饰符占95+%。
+类可以用public/默认来修饰，但不能使用private.[protected]修饰。
+默认就是不写。譬如public class Animal{}可以写成class Animal{}
+正常项目开发中都加上public关键字。
+因为使用要规范，public类必须和文件名一致，而且不可以一个java源文件存在两个public类，且保证该文件名与public的类名完全一致。可以有多个类(类名不相同)。
+
+类当中也可以存在内部类，但创建时需要引用外部对象创建内部对象。譬如
+public class Animal{
+	class Cat{
+	}
+	public class People{
+	}
+}
+
+private-仅当前类可访问，其他类不能继承/访问
+default-默认，同包下的其他类可以访问/继承，不同包下的其他类则不能。
+protected-同包下无限制，但不同包下其他类可以继承，但不能访问。
+public-没有限制，即使package不同也可以访问。
+
+
+get/set方法一般写在public后面。譬如public setAge（int age）{
+	this.age = age;
+	}
+因为set/get往往都是需要外部访问/继承的属性，核心目的是为了封装，以便于在方法中直接修改控制逻辑而不需要去内部改动大量具体的代码。
+极少可能会是private，因为往往犯不着去限制访问类。大多数时候都是public以减少疯狂打包的必要。限制为private则会导致外部类无法直接访问，需要绕一大圈以抵达直接访问相同的效果。
+
+shift+alt+s键，下面有个设置set/get方法，然后选择你要进行生成的get/set属性，就会自动生成。手写总容易出问题，所以尽量利用快捷键。
+
+private boolean sex(){
+}
+
+使用此方法生成boolean的时候，往往生成的仅有set，因为boolean属性仅分为true/false。get方法会变成is
+
+lombok有这样的jar包。这个一般是用于get/set方法太多写起来费力费时。
+@Data，有这样的注释，是该jar包下的注解类。在该class文件里有get/set方法的预设，可以直接访问。一般调用@Data，用以避免class中过多get/set的情况。
+
+@XXX的格式是注解类

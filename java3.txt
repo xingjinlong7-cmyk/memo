@@ -1,0 +1,62 @@
+
+public class helloworld {
+
+	public static void main(String[] args) {
+		// TODO 自動生成されたメソッド・スタブ
+		// 6六个数字类型
+		// byte,short,int,long
+		//小数：float,double基本不用这俩，一般用decimal
+		//大小写会区分且不可重复定义变量，后者不会覆盖前者只会冲突
+		//java里面小数默认为double型，不能职介float X = 1.1111这么定义
+		//要写需要是float b = (float)1.1111;这种，反之（double）也是可行的.
+		//int和long也是类似的，默认为int类型，需要改变类型同样以XXXXl来写,譬如2000l这种
+		//变量首字母通常为小写
+		long d = 100000l;
+		//倘若需要强转类型只能按照以下格式来,小数转整数会导致小数部分被舍去
+		int c = (int)(1000l);
+		//int最大值为九位数
+		//byte最大值是-128到127之间
+		//print和println的差别是后者会自动换行。
+		int a = 10,b = 20;
+		//倘若int不给变量具体定义赋值，报错会在后面引用时报错，使整个页面无法运行。（整数数组会默认赋值0）
+		System.out.println(a);
+		//a += 10/a -= 10与JavaScript类似，是a+10/a-10的意思
+		
+		
+		//char里面必带一个字符，空格也行,必须用单引号。如果char内是数字可以不带引号，因为有ASCII码，会被默认为ASCII码的数值而变化。
+		char e = 'e';
+		char f = 5;
+		System.out.println(f);
+		
+		//boolean,布尔型和JavaScript类似，只有true/false取值。
+		boolean g = true;
+		//变量名只能写数字英文和下划线及$
+		//变量名首字母不能是数字
+		/**
+		 * 文档注释的格式
+		*/
+		
+		//ctrl+shift+/是快速注释，/换成\就是取消
+		
+	}
+
+}
+
+
+public class java32 {
+
+	public static void main(String[] args) {
+		// TODO 自動生成されたメソッド・スタブ
+		//不推荐用float和double的原因是因为这俩玩意相加结果是错乱的。它俩会强制给数字赋予不存在的小数位数
+		double a = 10;
+		String b = "123";
+		System.out.println(a+b);
+		//拼接时使用字符串结果一定是字符串
+		//如果想要拼接最简单的方法是
+		System.out.println(a+"123");
+		//''是字符，""是字符串，通常拼接用字符串而非字符，所以用双引号
+		
+	}
+
+}
+

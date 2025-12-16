@@ -1,0 +1,90 @@
+void 方法名(){
+}
+
+面向过程的语言（函数）=>関数（C语言/VB6）
+面向对象的语言（方法）=>method メソッド(C++,C#,java,VB.net)
+(オブジェクト指向)
+
+返回值必须指定为具体的类型or void
+必须有至少一个返回值（return）
+
+
+java中方法放在类里面，方法和方法同级。
+
+写方法的时候public static void 方法名(类型 譬如：int a){
+	System.out.println(符合int的变量);
+}
+比较类似函数的写法。
+类里面只能写属性/方法。
+//主方法
+public static void main(String[] aaa){
+aaa();
+}
+
+//方法写法
+public static void (此处不能二次写main 主方法只能有一个，具体写什么无所谓)aaa(){
+System.out.println(123);
+}
+
+方法是同级的，可以相互调用，但一般是写在主方法中。
+类里面只能写出属性和方法。举个例子，上面的aaa不能写在外面，必须写在main/其他方法里面
+aaa（此处调用参数）
+
+java里面方法可以重名，会重载，但里面参数需要不同。
+
+
+举个例子就是
+主方法{
+abc("111");
+efg();
+};
+
+方法abc(String info){
+System.out.println(info);(方法重名的情况下，参数为info，传字符串就调用info的方法abc)
+}
+方法efg(){
+System.out.println(456);
+}
+输出结果是
+111
+456 
+
+
+
+
+主方法{
+abc("111");
+abc(222);
+};
+
+方法abc(String info){
+System.out.println(100 + info);(方法重名的情况下，参数为info，传字符串就调用String info的方法abc,整数数字则用int)
+int aaa = new Integer (info);//此处是强行将Stringz字符串转化为int整数类型,以防死循环
+abc(info);
+}
+方法abc(int info){
+System.out.println(100 + info);
+}
+
+输出结果是
+100111
+211
+322
+
+
+
+主方法{
+int j = abc(10);
+System.out.println(j);
+}
+方法 int abc(int digit){
+	return 1;
+}
+
+
+//return的返回值必须存在，且返回值必须和声明类型一致，比如String/int类型就必须返回字符串/整数
+//返回值可以是个类，譬如new abc，但这个new必须和前面的输出类型是一致的
+
+
+
+Utils类在很多项目里都有，其中还存在大量的类，在实战项目时可以先看看有没有此类，及其内是否有需要的方法，以减少程序代码量

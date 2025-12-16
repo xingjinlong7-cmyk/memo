@@ -1,0 +1,70 @@
+final关键字
+修饰类：该类不能被继承，譬如String，Integer，Boolean类，比如八个基本封装类。
+
+ctrl+shift+t查找类的文件
+ctrl+shift+r查找文件
+ctrl+o查找类的结构图
+ctrl+t查找类继承结构和实现结构
+ctrl+d删除当前行
+
+修饰类一般都是用lang包下面的，譬如String，八个基本封装类等。
+修饰方法
+
+格式：public final class Long/String ABC implements
+public class BCD extends Integer
+一般final关键字用于制作系统基盘之类的东西。
+
+final修饰方法：
+和抽象类没有关系，只要写final修饰，里外方法没有任何额外限制。
+Animal.java
+public final class Animal{
+	//public final int age;
+	//使用final关键字，不能被重写但是可以被继承
+	//final
+	public final void getAge;
+}
+
+
+people.java
+
+public class People extends Animal{
+	public void getAge1(){
+		super.getAge();
+	}
+}
+
+
+另外需要注意的是，final的修饰方法不支持隔代继承。
+
+final不仅可以修饰类和方法，还可以修饰变量。
+变量有两种，第一种在类的属性里，第二种在方法里
+
+public class Animal{
+	//final修饰类时必须赋一个初值
+	public final int age = 10;
+
+	public static void main(String[] args){
+	//main方法下，假如写的是final int sex;这种未赋值也不会报错。
+	//java支持先声明方法，在未赋值之前不使用不会报错，也可以分开赋值，即需要使用时先赋值再使用，声明时可以无需赋值。
+	//final int sex;方法1
+	//int sex = 0;
+		int sex;//方法2
+		sex = 0;
+		//sex = 2;//二次赋值的话会报错 。 
+		System.out.print(sex);
+	}
+}
+
+
+八个基本变量类默认给true/false，八个封装类默认给null
+
+类的final属性声明时必须赋初值。
+方法中声明final变量时可以单行赋值，可以分行赋值，使用前必须赋值才能使用且只能赋值一次。
+
+引用类型的数据，可以修改值但不能创建数组和对象。
+
+java会自动给类属性的八个基本类型变量赋初值，但是有final修饰时不会。
+
+
+
+preferences里type filter text中，autoactivation选项可以设置输入时eslipse自动联想的首字母/联想符号。

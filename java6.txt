@@ -1,0 +1,181 @@
+九九乘法表，利用字符串拼接+for循环
+	public static void main(String[] args) {
+		// TODO 自動生成されたメソッド・スタブ
+		for(int i = 1;i <= 9; i++){
+			for(int j = 1;j <= i;j++){
+			System.out.print(j + "x" + i + "=" + (j * i));
+			System.out.print(" ");
+			}
+			System.out.println();
+		}
+	}
+
+
+计算出1-100的奇数之和
+
+public static void main(String[] args) {
+		// TODO 自動生成されたメソッド・スタブ
+		int sum = 0;
+		int jishu = 0;
+		int oushu = 0;
+	
+		for(int i = 1;i <= 100; i++){
+			if(i%2 == 0){
+				oushu = oushu + i;
+			}else{
+				jishu = jishu + i;
+			}
+			sum = sum + i;	
+		}
+		System.out.println("奇数是：" + jishu);
+		System.out.println("偶数是：" + oushu);
+		System.out.println("总和是：" + sum);
+	}
+
+
+package test1;
+
+import java.util.Scanner;
+
+public class Test {
+
+	public static void main(String[] args) {
+		// TODO 自動生成されたメソッド・スタブ
+		
+		//定义核心概念的行数
+		Scanner s = new Scanner(System.in);
+		int lines = s.nextInt();
+		
+		//最大行数
+		int maxLines = lines/2 + 1;
+		//最大星星数
+		int maxStar = maxLines*2-1;
+		//判断输入是奇数行还是偶数
+		if(lines%2 == 0){
+			//偶数行报错
+			System.out.println("对不起，输入错误");
+		}else{
+			//奇数行开始计算上半菱形
+			//用循环遍历确定行数
+			for(int i = 1 ; i <= maxLines ; i++){
+				//上半部分星星数=行数*2-1，这个式子是因为想要输出菱形，星星数必须是每行+2，*2-1则是方便计算，相当于2的n倍-1
+				int j = (i*2-1);
+				//计算空格个数，最大星星数减去每行星星数/2是此处的空格数，譬如行数是5 ，上面空格数就是（5-（1*2-1））/2
+				int kongGeShu = (maxStar-j)/2;
+				
+				for(int m = 1;m<=kongGeShu;m++){
+					System.out.print(" ");
+				}
+				//星星个数
+				for(int k = 1;k<=j;k++){
+					System.out.print("*");
+				}
+				System.out.println();
+			}
+				
+			//下半部分菱形生成
+			//计算下半部分行数，因为是int类型，所以奇数行/2也只向下取整
+			int downLines = lines/2;
+			//循环遍历下半部分行数
+			for(int o =1; o<=downLines;o++){
+				//遍历下半部分空格数
+				for(int u =1;u<=o;u++){
+					System.out.print(" ");
+				}
+				//确定下半部分星星数
+				//downStar是最大星星数-2*下半部分行数，假如行数为5，下半部分则为2，5-1*2=3
+				int downStar = maxStar -(2*o);
+				for(int y = 1;y<=downStar;y++){
+					System.out.print("*");
+				}
+				System.out.println();
+			}
+		}
+	}
+}
+
+
+package test1;
+
+import java.util.Scanner;
+
+public class Test {
+
+	public static void main(String[] args) {
+		// TODO 自動生成されたメソッド・スタブ
+		while(true){
+			//定义核心概念的行数
+			Scanner s = new Scanner(System.in);
+			int score = s.nextInt();
+			if(score < 0 || score > 100){
+				System.out.println("输入有误");
+				continue;
+			}else if(score < 60){
+				System.out.println("不及格");
+				continue;
+			}else if(score < 70){
+				System.out.println("差");
+				continue;
+			}else if(score < 80){
+				System.out.println("中等");
+				continue;
+			}else if(score < 90){
+				System.out.println("良好");
+				continue;
+			}else if(score < 100){
+				System.out.println("优秀");
+				continue;
+			}else if(score == 100){
+				System.out.println("完美");
+			}
+		}
+	}	
+}
+
+
+
+
+
+package test1;
+
+import java.util.Scanner;
+
+public class Test {
+
+	public static void main(String[] args) {
+		// TODO 自動生成されたメソッド・スタブ
+		Scanner s = new Scanner(System.in);
+		int lines = s.nextInt();
+		
+		int maxLine = lines/2+1;
+		int maxStar = maxLine*2-1;
+		
+		System.out.println("最大行数为：" + maxLine);
+		System.out.println("最大星星为：" + maxStar);
+		if(lines % 2 == 0){
+			System.out.println("输入有误！");
+		}else{
+			for(int i = 0; i < maxLine;i++){
+				for(int j = 0; j < (maxLine - i) ;j++){
+					System.out.print(" ");
+				}
+				for(int k = 0; k < i*2+1;k++){
+					System.out.print("*");
+				}
+				System.out.println();
+			}
+			
+			int downLines = lines/2;
+			
+			for(int u = 0;u < downLines;u++){
+				for(int p = 0; p <= u+1;p++){
+					System.out.print(" ");
+				}
+				for(int o = 0; o <= (maxStar-2*(u+1)-1);o++){
+					System.out.print("*");
+				}
+				System.out.println();
+			}
+		}
+	}	
+}

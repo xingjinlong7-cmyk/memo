@@ -1,0 +1,13 @@
+笔记sql-04-1
+
+sql语法：增删改
+增：create/insert/插入
+
+insert into 表名 values（（或者具体属性，跟数列类似，但是括号来分）+values）（要添加的每行属性）
+例子：
+INSERT into studentinfo(student_id,student_nm,sex,address) value(5,'王五',0,'江户川区一之江3-14-5-204')；
+
+改：update/更新/伦理消除/恢复
+update 表名 set 列名1= 值1，列名2=值2... where 属性名 and（&&）/or(||)
+
+delete from studentinfo

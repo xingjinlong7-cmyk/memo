@@ -1,0 +1,36 @@
+static关键字
+
+static可以修饰类属性和类方法，但不可以修饰类。
+static是静态关键字
+dynamic是动态关键字。
+
+public class Person{
+	//
+	public static int age;
+	public static void  getAge();{
+		static int sex = 3;
+	}
+}
+
+static修饰的方法和方法体只能使用static方法和static属性，不能使用一般方法和一般属性。
+但反过来，如果使用一般方法，则使用static方法属性/一般方法属性不受限制。典型例子是main方法，大多数时候使用static方法。
+public class Person{
+	//static属于类的
+	//nationlity=0:中国人
+	public static int nationlity = 1;
+	public static void  getAge();{
+		//static int sex = 3;
+	}
+	public static void main(String[] args){
+		Person.nationlity = 1;
+		Person.nationlity = 2;
+		System.out.print(new Person().nationlity)
+		//System.out.print(Person.nationlity);
+	}
+}
+
+static修饰相当于一个公共区域，涉及的方向均可以调用访问。但其中不可能产生增加。在public static之下的方法属性使用private等限制访问的内容的情况下会报错。
+
+static方法和属性不需要依赖对象，由类名直接调用，但由对象调用不报错，只会警告。
+static方法不能使用this和super关键字
+静态块只执行一次，且只能调用静态属性和方法。

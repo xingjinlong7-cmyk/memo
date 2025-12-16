@@ -1,0 +1,12 @@
+多表查询
+select * from 表名1 inner join 表名2 on 1=1（全连接）
+select * from 表名1 inner join 表名2 on 链接条件（内连接）
+select * from 表名1 left join 表名2 on 链接条件（左链接，左为主表）
+select * from 表名1 right join 表名2 on 链接条件（右链接，右为主表）
+
+使用左右内链接时，on条件必须写，where要放在on后面，顺序不能变。
+左右链接的情况下，一定不能给副表添加查询条件
+使用表链接时，可以指定列名
+
+查询方式采用笛卡尔积（左边与右边的逐条对比）
+左右表条数最大数字10-100，列名20列

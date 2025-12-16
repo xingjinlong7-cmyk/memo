@@ -1,0 +1,12 @@
+@font-face {
+  font-family: 'Noto Sans JP';
+  font-style: normal;
+  font-weight: 400;
+  src: url(https://fonts.gstatic.com/l/font?kit=-F62fjtqLzI2JPCgQBnw7HFowxqD02Qh5pls91nhLBtwNTW7W0Eagj_opibCw92Av-3ZHvq4JEDI7D7DXdzD6VjBthJtrckjTX8gWDNe-aIIn8eHDPEU3tlDolvwshlnoZR-pm7b4p4c_-8Qm_5ZAkZsVppxwoN3gd_eWBU2-xpLCUR15KIN-N9tV6Lqy75mE_6MMLEX-OZl3AZhdBwk&skey=72472b0eb8793570&v=v55) format('woff2');
+}
+@font-face {
+  font-family: 'Noto Sans JP';
+  font-style: normal;
+  font-weight: 500;
+  src: url(https://fonts.gstatic.com/l/font?kit=-F62fjtqLzI2JPCgQBnw7HFowxqD02Qh5pls91nhLBtwNTW7W0Eagj_opibCw92Av-3ZHvq4JEDI7D7DXdzD6VjBthJtrckjTX8gWDNe-aIIn8eHDPEU3tlDolvwshlnoZR-pm7b4p4c_-8Qm_5ZAkZsVppxwoN3gd_eWBU2-xpLCUR15KIN-N9tV6Lqy75mE_6MMLEX-OZl3AZhdBwk&skey=72472b0eb8793570&v=v55) format('woff2');
+}

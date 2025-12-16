@@ -1,0 +1,51 @@
+八个基本类型
+byte
+short
+int-Integer
+long
+float
+double
+char-Charater
+Boolean
+
+类里面包括了变量的功能
+public static void main(String[] args){
+	int i = 10;
+
+	//声明对象j为10
+	//Integer j = new Integer(10);
+	Integer j  = 10;
+
+	//作为变量的i不能通过.调用具体数值
+	System.out.print(j.toString());
+	//j.toString调用的是把int类型转换为String字符串10
+
+	long k = j;
+	System.out.print(k.(此处无括号，点后面的联想词大多数是转换基本类型，譬如XXValue) + 10);
+
+	Double x = 10.6;
+	//对象x为double类型的10.6
+
+	int m = (int)x.doubleValue();
+	//得到经由int转化的x，将其设定为int类型的m的数值
+
+	//大写不支持基本类型直接转换，小写可以
+	double o = j;
+	//Double o =j;会报错。
+	//唯一例外不会报错的是这样的：
+	Double y = o;
+	//java会自动转换同类型
+	
+	//自动拆装箱
+	Integer a = new Integer(20);
+	int i = j;
+	//但如果对象为null的情况下是不能相互转换的。
+
+	//如果生成对象在public 设置输出时为int类型但不给值，输出会为0；
+	//其他类型设置不给值会输出为null
+	//public int/Integer输出值不同，前者默认0，后者默认null
+	//还是要视具体要求来设置类型究竟是int还是Integer。
+
+	
+
+}

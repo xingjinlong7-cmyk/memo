@@ -1,0 +1,31 @@
+普通函数：abs=取绝对值
+trim=去除左右空格
+length=取数据所占的字节数长度，一个汉字/假名3字节
+char_length=得到字符数
+concat（列名1，列名2）=多个列名组合链接，譬如姓+名=姓名
+substr（列名，1，3）=从列名第一位字符开始取三位
+substr（列名，2）=从列名第二位开始到末尾
+replace（’HBCDE‘，‘H’,'QQ'）=把字符串中的H替换为QQ
+stsdate=取得当前的时间。
+if（表达式，如果表达式为真，如果不为真）=类似于JavaScript中的if循环，但更简洁
+
+case 列名
+when值1then值2 = 如果值1为真就执行值2
+when值3then值4=同上
+end
+
+以上四行为一个函数case
+
+round=四舍五入（最好配合decimal使用）
+round(x.xxx,1)四舍五入保留1位小数
+
+聚合函数：
+max=最大值
+min=最小值
+sum=和
+avg=平均数（NULL不计算）
+
+分组函数：
+group by 列名1，列名2
+having = 通常和group by 结合使用
+分组后得到的结果必须为被分组的字段或者聚合函数

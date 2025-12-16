@@ -1,0 +1,136 @@
+java也存在子类继承父类，但并非所有类都可以被继承
+
+OOA Object-Oriented Analysis 面向对象的分析
+OOD Object-Oriented Design 面向对象的设计
+OOAD Object-Oriented Analysis Design 面向对象的分析和设计
+OOP Object-Oriented Programming 面向对象的编程
+
+作用是减少代码冗余和增加复用性
+举个例子，统计一个学校包括老师在内男学生和女学生的人数，可以继承的值是都是学生和性别，就可以把这放在主类里
+public class Student{
+	public int age;
+	public String name;
+	public void eating(){
+		System.out.print("吃饭");
+	}
+	public void hear(){
+		System.out.print("听课");
+	}
+}
+public class Teacher{
+	public int age;
+	public String name;
+	public void eating(){
+		System.out.print("吃饭");
+	}
+	public void teach(){
+		System.out.print("授课");
+	}
+}
+这是分为Student和Teacher的java文件。
+可以再开一个People，把二者的共通点存入其中。称为：(对方法和属性的)抽取。如下
+public class People{
+	public int age;
+	public String name;
+	public void eating(){
+		System.out.print("吃饭");
+	}
+	//下面为封装的一种演示，封装后可以通过get/set方法外部调取，但数据不一定准确，可能调用的是内部的某些其他数据。
+	public int getAge(){
+		return this.age;
+	}
+}
+
+S和T就需要变成
+public class Student(子类) extends(继承) People(父类){
+	public void hear(){
+		System.out.print("听课");
+	}
+}
+public class Teacher(子类) extends(继承) People(父类){
+	public void teach(){
+		System.out.print("授课");
+	}
+}
+
+还需要一个运行类，命名为run
+public class Run{
+	public static void main(String[] args){
+		Teacher teacher = new Teacher();
+		teacher.eating();//java会自己匹配可以继承的内容
+	} 
+}
+
+如果写成private而非public则不会继承，private意思是私用——在自己的类里可以使用，其他方法不行。public反之
+
+
+面向对象语言的三大特性
+多态（支持重载）
+继承
+封装（private/getter/setter，类也算一种封装方式）
+
+java和C#类均只能单继承，C++等语言类可以多继承
+
+如果类没有显示的继承类的情况下，会隐式的继承Object类，而Object作为底层类会自带一些属性和方法，又由jdk来决定Object类会自带的属性和方法。
+
+ctrl + t把鼠标放在类名上面就能看见类的结构图
+
+java的八个基本类型不面向对象面向过程，因为java源自C（面向过程的语言，main方法也是）
+java中子类也可以有自己的属性和方法，且可以重写父类方法。
+
+譬如我觉得上面的eating写的不好，我可以选择在子类中重写/覆盖
+
+shift+alt+s键，随后选择Overirde/Implement methods，其中可以选择override（重写/覆盖）的方法是什么。
+使用这种方式后重写/覆盖的方法上面会显示一个@override
+
+加了这个@前缀的override之后它会检测父类是否存在对应方法。如果没有对应方法则会报错，或者说检测覆盖有没有成功。
+
+
+
+可以声明父类创建子类
+譬如
+People teacher = new Teacher;
+是可以被识别的，但前提必须是前面声明项是父类才可以。
+声明了什么样的类才能调用对应该类的属性和方法。
+@override
+public void eating(){
+	people.eating();
+}
+这种调用可以生效，但没有意义，虽然是重写但调用的仍然是父类的属性/方法
+
+
+一般而言，重写/覆盖多用于一些个性化（？）的场合较多，比如某个选项的某个属性需要单独利用的情况
+
+Teacher teacher = （Teacher）p;
+
+创建什么类型就能强转什么类型
+比如你写个a，然后转换成了哈希值，这个时候就可以再强转回a的类型。相当于a的地方本身有值，重载后变成了另一个值，但前面的值处于理论删除的情况，仍然可以被调用。
+但对应的，因为不存在int类型，则无法转为int类型。
+
+在static方法中只能调用同样使用了static的方法。
+主方法{
+子类a.属性c= a；
+子类b.属性c= b；
+goIn（a）；
+goIn（b）；
+}
+
+
+goIn方法{
+	输出（a和b共同的父类.c + "d"）
+}
+
+就可以输出adbd
+
+
+ClassCastException的报错是类型强转错误。
+
+父类.getClass == 子类.class的时候才能强转
+子类 a = （子类）父类小写；
+
+Trigger可以设置eclipse（java对你特定输入的联想触发）
+
+super关键词可以访问父类的属性方法
+this则是当前类的属性和方法。
+可以用这两个来代指已有的子类和父类的名称，譬如上面的teacher/student及people
+

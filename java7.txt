@@ -1,0 +1,110 @@
+	//数组的三种写法
+		int ages[] = {1,2,3};
+		int[] ages1 = new int[3];
+		String ages2[] = new String[]{"1","2","3"};
+		String[] ages3 = new String[3];
+		//2和3不能合写，只能单个指定，要么指定具体值，要么指定数位，同时指定会报错。
+		//数组可以存放同种类型的数据集合，譬如八个基本类型：byte、short、int、long，两个小数float、double，布尔型boolean和字节char
+		//未赋值的情况下会被默认为0
+		System.out.println(ages1[0]);
+		System.out.println(ages1.length);
+		
+		//新种for循环(jdk1.5以后的)，和正常的遍历是相同的，for age循环需要提前定义i才能在内部遍历的过程中输出
+		//式子类似第二种，但i+1需要换为++i，ages[i]可以直接写成age；
+		for(int age : ages){
+			System.out.println(age);
+		}
+		//除去版本老旧，一种特殊情况需要原先的for循环。
+		for(int i =0 ;i < ages.length;i++){
+			System.out.println("第"+ (i+1) +"次循环的数字是：" + ages[i]);
+		}
+
+package test1;
+
+import java.util.Scanner;
+
+public class Test {
+
+	public static void main(String[] args) {
+		// TODO 自動生成されたメソッド・スタブ
+		
+		//Scanner s = new Scanner(System.in);
+		//int arr = s.nextInt();
+		//定义数组
+		//int arrays[] = {6,4,2,74,65};
+		int arrays[] = new int[5];
+		
+		Scanner s = new Scanner(System.in);
+		//初次遍历，保证数组的位数能都遍历到
+		for(int i = 0; i < arrays.length;i++){
+			arrays[i] = s.nextInt();
+		}
+		for(int i = 0; i < arrays.length;i++){
+			//开始根据遍历定义对比的范围，长度-1是本身i的范围，再减去i+1是防止自身和自身对比，同时随着i的增加范围会逐渐缩小
+			//缩小则是因为避免已经排好序的末位进行重复无端循环。
+			for(int j = 0; j < arrays.length-i-1 ;j++){
+				//对当前遍历的数位的当前一位和下一位进行对比，倘若j位的数字＞j+1位
+				if(arrays[j] > arrays[j+1]){
+					//定义sum存放原j的位置
+					int sum = arrays[j];
+					//变更j为j+1
+					arrays[j] = arrays[j+1];
+					//将sum中原j的值赋予j+1
+					arrays[j+1] = sum;
+				}
+			}
+		}
+		for (int array : arrays){
+			System.out.print(array + ",");
+		}
+	}	
+}
+
+package test1;
+
+import java.util.Scanner;
+
+public class Test {
+
+	public static void main(String[] args) {
+		// TODO 自動生成されたメソッド・スタブ
+		
+		//Scanner s = new Scanner(System.in);
+		//int arr = s.nextInt();
+		//定义数组
+		//int arrays[] = {6,4,2,74,65};
+		int arrays[] = new int[10];
+		
+		Scanner s = new Scanner(System.in);
+		//初次遍历，保证数组的位数能都遍历到
+		for(int i = 0; i < arrays.length;i++){
+			arrays[i] = s.nextInt();
+		}
+		for(int i = 0; i < arrays.length;i++){
+			//开始根据遍历定义对比的范围，长度-1是本身i的范围，再减去i+1是防止自身和自身对比，同时随着i的增加范围会逐渐缩小
+			//缩小则是因为避免已经排好序的末位进行重复无端循环。
+			for(int j = 0; j < arrays.length-i-1 ;j++){
+				//对当前遍历的数位的当前一位和下一位进行对比，倘若j位的数字＞j+1位
+				if(arrays[j] > arrays[j+1]){
+					//定义sum存放原j的位置
+					int sum = arrays[j];
+					//变更j为j+1
+					arrays[j] = arrays[j+1];
+					//将sum中原j的值赋予j+1
+					arrays[j+1] = sum;
+				}
+			}
+		}
+		for (int array : arrays){
+			System.out.print(array + ",");
+		}
+		System.out.println("最大值为：" + arrays[9]);
+		System.out.println("最小值为：" + arrays[0]);
+		int sum =0;
+		for(int i = 0; i < arrays.length;i++){
+			sum += arrays[i];
+		}
+		System.out.println("平均值为：" + (double)sum/arrays.length);
+		
+	}	
+}
