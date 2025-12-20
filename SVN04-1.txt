@@ -1,0 +1,107 @@
+git rebase
+rebase的意思是变基，这个指令的意思是让提交记录变得更加简洁。
+
+rebase的第一个作用是帮用户把多个提交记录整合为一个记录。
+
+git rebase -i 版本号
+这个指令的作用是把版本号-当下版本之间的所有版本进行合并。
+
+git rebase -i HEAD~3
+这个指令的作用是从当前开始合并前三条记录。，四条就是改成~4
+
+
+合并之后会出现pick 编码 版本备注的消息
+举个例子 
+pick 11111 v1
+pick 22222 v2
+pick 33333 v3
+
+把v2和v3前面的pick改成s，效果是指把v2和v3的记录合并到v1里。
+
+合并完成之后，会出现换行的#this is  the commit message #*
+这个注释的意思是合并后的版本备注，可以就此修改，譬如改成v123
+举例#this is  the commit message #*
+v1
+#this is  the commit message #*
+v2
+#this is  the commit message #*
+v3
+
+可以全部删除，重新输入v123
+继续回车输入git log的话，就会显示这三次记录为一次提交，备注为v123
+
+如果记录已经提交到远程仓库的记录尽量避免合并，优先合并尚未提交的版本记录。
+
+如果分支试图合并的话需要进行取舍，譬如c2分支出c3c4，最终合并为c5，如果你不是特别想要c3留存下来，保留起来另作他用，可以利用rebase合并为一条，把c3强插到c2-c4之间，两种方式各有优劣，需要根据实际情况取舍。
+
+先切换到c3分支，假设此分支起名为dev，然后执行git rebase master（主分支名称）
+这样即为把dev分支里添加上了master分支
+
+然后checkout回master，git merge dev，相当于把更新后的dev分支merge回去master。这即为rebase了dev分支至master分支。
+归根结底就是先把master分支的数据合并到dev分支，然后再合并有master分支数据的dev分支至master。
+
+公司端v2和家里工作的v1数据在云端产生冲突的时候，假设在家里v1，优先需要下载云端数据v2，然后通过rebase合并，具体操作如下。
+
+执行git fetch origin dev
+相当于把代码移到了本地，把云端的dev线移到了本地
+pull = fetch +merge
+但这次不使用merge，而是rebase，来将云端的dev线合并入本地的dev线中。
+git rebase origin/dev
+
+
+如果git rebase的时候产生冲突不要着急，它会告诉你产生冲突了，然后就在这里解决冲突，解决完成后它会提示你执行一些git命令，譬如add命令
+然后使用git rebase --continue可以继续执行rebase
+
+CONFLICT（content）：Merge conflict in 冲突文件名。
+
+vim 文件名
+是直接编辑文件内容。
+
+rebase本身在实战中非常重要，面试也经常考。
+
+
+一旦rebase or 合并的时候，冲突的时候一个个修改，效率会很低，这个时候可以利用软件beyond compare,windows和mac都有这个软件。它可以帮助我们快速解决冲突。
+首先我们需要提前准备，把compare和git结合起来。
+安装完后，在git中进行配置
+git config --local merge.tool bc3
+//merge是合并，tool是工具，bc3是名字
+git config --local mergetool.path '/user/local/bin/bcomp'
+//path是路径，单引号内是其安装目录。
+git config --local mergetool.keepBackup false
+//keepBackup是保存源文件，加上flase则是不保存源文件。
+//否则解决冲突的时候每次解决都会额外生成新文件。
+
+下一步就可以开始运用了
+git mergetool
+这个指令就是beyond compare自动启动，帮你找到冲突文件。
+
+--local指的是此配置只对当前项目生效。
+
+在处理冲突文件时，compare会有青色和紫色箭头，选择下方的箭头即为把两个冲突按照全部更换为左边/右边内容的方式来更改。
+也可以修改文本框内的内容，让其左/右部分更改为文本框内内容
+然后记得按右中位置的保存按键。
+
+总结
+先添加远程链接别名
+git remote add origin 地址
+
+推送代码
+git push origin dev
+
+下载代码
+git clone 地址
+
+拉取/更新本地代码
+git pull origin dev
+等价与
+git fetch origin dev
+加上
+git merge origin/dev
+
+保持代码整洁（变基）
+git rebase 分支
+
+记录图形展示
+git log --graph --pretty=format:"%h %s"
+
+命令不多，但主要是要求理解工作中使用git的流程。

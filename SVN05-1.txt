@@ -1,0 +1,92 @@
+到了第三大阶段，团队合作：
+
+master分支v1(只放现在线上正在运行的代码)
+↑
+dev分支v2（只放现在公司正在开发的代码。）
+↑
+a斗地主v2-1（每个人都有各自的分支与代码，都是从dev分支拆出来的。甚至实战中还会出现更加细分，譬如斗地主的发牌/叫地主/出牌/计算大小等等功能的更小的分支。）
+b炸金花v2-2
+
+在工作的时候，每个人都有一个自己的分支做代码，基本都是从dev分支拆出来的.
+
+a和b的提交都是优先本地提交,如果完全做完了,在进行云端提交,但要提前交给上级检查review且向上级申请合并,合并到dev分支.
+
+如果review的过程中仍然有问题，需要继续更改。只有code review通过了，才能继续开发。
+这其中从dev分支合并到master分支的时候会有个测试分支release分支，在这里做实际上线的相关测试分支。
+假设在release分支发现了一些小bug，需要进行修复，最后才能上线master分支。形成master分支线上的v3版本。
+
+
+在一些大厂,即便是code review没有问题,还有更高级的二次检查（上线测试），确保没有问题/测试修复完成之后,才能上线。
+
+
+创建完github云端库之后，需要邀请他人一同来编写代码，否则他人没有权限修改。
+
+个人项目的情况下：点击settings，然后collaborators，搜索username/全名/email地址
+选择目标之后，对方会收到一条邮件，询问你是否要加入该项目，只要同意就可以加入项目了。相当于找了一个合作开发者/协作者。
+
+公司开发：往往先创建一个组织，然后再在组织内部创建项目。
+
+进入github，点击右上角+号，new organization
+第一步是输入组织名字+选择付费方案+账单邮箱，第二步可以邀请他人，也可以先不邀请，然后组织创建完成。
+
+一般公司会基于tag做版本管理。
+
+git tag -a v1 -m "第一版"
+这个指令的意思是给本地提交的版本打上了个名为第一版v1的 tag
+
+git push origin --tags
+这个指令的意思是把本地origin中所有的tags都提交到云端
+随后搜索就可以不仅靠branches的冗长的哈希值，也可以搜索tags来查看文件了。
+
+当提交完带tag的master分支时，就需要开始搞dev分支和其下的仔细分支。
+
+1首先创建dev分支。
+git checkout -b dev（创建dev分支并切换到dev分支）
+git push origin dev（把dev分支提交并推送到云端。）
+
+2协同者需要创建GitHub账号（如果是gitlab也需要创建账号，提供用户名给公司，公司会邀请你进来。）
+如果用户是leader，则需要主动邀请他人进入组织中。
+Invite someone按键，输入用户名，成为member是成员，owner是管理员，权限不同。
+随后协同者会收到对应邮件，点击同意加入，就会成功邀请加入。
+
+git checkout dev
+git checkout -b ddz
+
+checkout创建分支是基于当前分支的，这个指令就是在dev分支上创建一个ddz分支。
+
+接下来的阶段是代码review阶段
+用github的pull request来实现，也可以叫merge request
+
+依旧是setting-branches选项。搜索分支，这里依旧假设dev
+然后下面的选项中有个require pull request reviews before merging
+选中，下面的数字是有多少人用来review的人数
+
+随后点击最下面的绿色按键来保存设置。
+接下来才能让ddz分支和dev的测试分支进行合并。
+
+成员需要在项目中找到new pull request按键，然后选中compare（分支）
+base（主分支），进行选择的合并，合并后仅保留base，在write中写下提交需要上报的信息，譬如功能和改动。这时候leader方会收到对应信息，能得到request的请求。
+
+leader方有个merge pull request（直接合并），右上角有个add your viewer
+点进去之后有个绿色按键，review changes就算测试了。
+viewed按键是标记已经测试过的文件记录。也可以通过merging via command line选项下方的指令测试
+最终都确认完成后，点击红色的merge pull request，即为确定同意合并分支。
+合并完成后可以通过delete branch来删除分支（ddz，compare合并后消失的分支）。
+
+
+然后就进入了二次测试，有的公司有二次测试专门的团队。
+测试团队需要通过git branch切到dev分支，
+随后git checkout -b release创建release分支，然后提交此分支
+git pull origin release提交到版本库。、
+一般上到release阶段很少有bug，通常不会让你轻易再次大改代码。
+确定完没有问题之后，才会正式合并入master分支。
+
+new pull request-输入关于此条提交分支的信息，然后点击create pull request，reviewers选项处可以决定谁来review。
+完成之后把release提交到dev，删除原release分支，然后合并master之后。
+
+这时候master分支默认还是v1版本，需要再拉一次远程代码，git tag -a v2 -m "第二版"。
+然后再次把tags推送到远程。
+
+这个时候刷新github的项目页面。，tags里面会出现v2版本。如果要上线，直接发布v2版本就可以了。
+
+这就是整体v1-v2的更新的大致流程，不一定和实战完全一致，但大体是相似的。测试中产生冲突就和以前一样，处理冲突再继续就可以了。
